@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../users/presentation/pages/users_page.dart';
 import '../../domain/entities/product.dart';
 import '../bloc/product_bloc.dart';
 import '../bloc/product_state.dart';
@@ -73,7 +74,18 @@ class _ProductsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<ProductBloc>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Products')),
+      appBar: AppBar(
+        title: const Text('Products'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.people_outline),
+            tooltip: 'Users',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const UsersPage()),
+            ),
+          ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: bloc.loadProducts,
         child: BlocConsumer<ProductBloc, ProductState>(

@@ -8,6 +8,13 @@ import '../../features/products/domain/usecases/delete_product.dart';
 import '../../features/products/domain/usecases/get_products.dart';
 import '../../features/products/domain/usecases/update_product.dart';
 import '../../features/products/presentation/bloc/product_bloc.dart';
+import '../../features/users/data/datasources/user_remote_data_source.dart';
+import '../../features/users/data/repositories/user_repository_impl.dart';
+import '../../features/users/domain/repositories/user_repository.dart';
+import '../../features/users/domain/usecases/get_user.dart';
+import '../../features/users/domain/usecases/get_users.dart';
+import '../../features/users/presentation/bloc/user_bloc.dart';
+import '../../features/users/presentation/cubit/user_detail_cubit.dart';
 import '../constants/api_constants.dart';
 import '../network/api_client_builder.dart';
 
@@ -64,4 +71,13 @@ void setupInjection() {
         updateProduct: sl(),
         deleteProduct: sl(),
       ));
+
+  // --- Users feature ---------------------------------------------------
+  sl.registerLazySingleton<UserRemoteDataSource>(
+      () => UserRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => GetUsers(sl()));
+  sl.registerLazySingleton(() => GetUser(sl()));
+  sl.registerFactory(() => UserBloc(getUsers: sl()));
+  sl.registerFactory(() => UserDetailCubit(sl()));
 }

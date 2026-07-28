@@ -9,5 +9,5 @@ class ApiConstants {
 
   static const String baseUrl = 'https://reqres.in/api';
   static const int projectId = 39917;
-  static const String apiKey = 'Add yor reqres token';
+  static const String apiKey = 'Add you own api key here';
 }
